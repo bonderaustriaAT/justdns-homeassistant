@@ -42,7 +42,9 @@ class JustDNSUpdate(JustDNSEntity, UpdateEntity):
         return self.summary.get("update") or {}
 
     _attr_supported_features = (
-        UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES
+        UpdateEntityFeature.INSTALL
+        | UpdateEntityFeature.PROGRESS
+        | UpdateEntityFeature.RELEASE_NOTES
     )
 
     @property
