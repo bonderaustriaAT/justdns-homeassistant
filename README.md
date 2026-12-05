@@ -107,16 +107,18 @@ only to the same host.
 | Clear DNS cache, Update block lists (can take up to 3 minutes) | Button | Editor |
 | Protection | Switch, off pauses for the configured time | Administrator |
 | Pause 5 / 15 / 60 min, Resume protection | Button | Administrator |
-| JustDNS | Update, see below | Administrator |
+| JustDNS | Update with install button, see below | Administrator |
 | Node *address* | Binary sensor (connectivity, on while in sync) per other cluster node | Administrator |
 | *Device* queries / blocked | Sensor per device, optional | Viewer |
 
-The figures are those of the node you added, for the last 24 hours, except the device
-sensors, which count the whole cluster.
+The figures are those of the whole cluster for the last 24 hours, the same as on the
+JustDNS overview, whichever node you added (JustDNS v0.56.0-rc20 or later; older versions
+report only the node you added).
 
-**Update:** on a single node without a cluster, *Install* updates JustDNS with the usual
-safety backup. In a cluster Home Assistant only shows the new version and the release
-notes; start the update in JustDNS (cluster update), so all nodes update in order.
+**Update:** *Install* updates JustDNS with the usual safety backup. In a cluster it starts
+the cluster update on the main node: all nodes update one after another, the main node
+last, and the update entity shows the progress until it is done. The cluster update from
+Home Assistant needs JustDNS v0.56.0-rc20 or later.
 
 **Who may use what in Home Assistant:** the services `pause`, `resume` and
 `allow_domain` are for Home Assistant administrators only. Switches and buttons follow

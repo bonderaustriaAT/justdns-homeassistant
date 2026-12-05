@@ -105,3 +105,38 @@ async def test_device_sensors_are_disabled_by_default(
         if "device_total" in e.unique_id
     ]
     assert found and found[0].disabled_by is er.RegistryEntryDisabler.INTEGRATION
+
+
+async def test_install_in_cluster_starts_cluster_update(
+    hass: HomeAssistant, mock_client, entry
+) -> None:
+    await setup(hass, entry)
+    await hass.services.async_call(
+        "update", "install", {"entity_id": "update.dns1_justdns"}, blocking=True
+    )
+    mock_client.start_cluster_update.assert_awaited_once()
+    mock_client.start_update.assert_not_awaited()
+
+
+async def test_install_on_single_node_updates_locally(
+    hass: HomeAssistant, mock_client, entry
+) -> None:
+    single = summary()
+    single.pop("nodes")
+    mock_client.integration.return_value = single
+    await setup(hass, entry)
+    await hass.services.async_call(
+        "update", "install", {"entity_id": "update.dns1_justdns"}, blocking=True
+    )
+    mock_client.start_update.assert_awaited_once()
+    mock_client.start_cluster_update.assert_not_awaited()
+
+
+async def test_running_cluster_update_shows_progress(
+    hass: HomeAssistant, mock_client, entry
+) -> None:
+    running = summary()
+    running["update"]["clusterRunning"] = True
+    mock_client.integration.return_value = running
+    await setup(hass, entry)
+    assert hass.states.get("update.dns1_justdns").attributes["in_progress"] is True

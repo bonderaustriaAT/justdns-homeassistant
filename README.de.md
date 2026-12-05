@@ -109,17 +109,18 @@ denselben Host.
 | DNS-Cache leeren, Blocklisten aktualisieren (kann bis zu 3 Minuten dauern) | Button | Bearbeiter |
 | Schutz | Schalter, aus pausiert für die eingestellte Zeit | Administrator |
 | 5 / 15 / 60 Min pausieren, Schutz fortsetzen | Button | Administrator |
-| JustDNS | Update, siehe unten | Administrator |
+| JustDNS | Update mit Installieren-Button, siehe unten | Administrator |
 | Node *Adresse* | Binärsensor (Verbindung, an solange synchron) je anderer Cluster-Node | Administrator |
 | *Gerät* Anfragen / geblockt | Sensor je Gerät, optional | Betrachter |
 
-Die Zahlen gelten für die eingetragene Node und die letzten 24 Stunden, außer den
-Sensoren je Gerät, die den ganzen Cluster zählen.
+Die Zahlen gelten für den ganzen Cluster und die letzten 24 Stunden, wie in der Übersicht
+von JustDNS, egal welche Node du einträgst (JustDNS v0.56.0-rc20 oder neuer; ältere
+Versionen melden nur die eingetragene Node).
 
-**Update:** Bei einer einzelnen Node ohne Cluster installiert *Installieren* das Update
-mit der üblichen Sicherung. Im Cluster zeigt Home Assistant nur die neue Version und die
-Release Notes; das Update in JustDNS starten (Cluster-Update), damit alle Nodes der Reihe
-nach aktualisiert werden.
+**Update:** *Installieren* aktualisiert JustDNS mit der üblichen Sicherung. Im Cluster
+startet es das Cluster-Update auf der Hauptnode: Alle Nodes werden nacheinander
+aktualisiert, die Hauptnode zuletzt, und die Update-Entität zeigt den Fortschritt, bis es
+fertig ist. Das Cluster-Update aus Home Assistant braucht JustDNS v0.56.0-rc20 oder neuer.
 
 **Wer in Home Assistant was darf:** Die Dienste `pause`, `resume` und `allow_domain`
 dürfen nur Home-Assistant-Administratoren aufrufen. Schalter und Buttons folgen den

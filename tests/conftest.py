@@ -41,6 +41,7 @@ def summary(admin: bool = True, paused: bool = False) -> dict:
             "latest": "v0.56.0",
             "available": True,
             "releaseUrl": "https://github.com/bonderaustriaAT/JustDNS/releases",
+            "clusterRunning": False,
         }
         data["nodes"] = [
             {
@@ -78,6 +79,10 @@ def mock_client(role: str) -> Generator[AsyncMock]:
         patch(f"{base}.clear_cache", new_callable=AsyncMock) as clear_cache,
         patch(f"{base}.refresh_lists", new_callable=AsyncMock) as refresh_lists,
         patch(f"{base}.allow_domain", new_callable=AsyncMock) as allow_domain,
+        patch(f"{base}.start_update", new_callable=AsyncMock) as start_update,
+        patch(
+            f"{base}.start_cluster_update", new_callable=AsyncMock
+        ) as start_cluster_update,
     ):
         account.return_value = {"username": "admin", "role": role}
         integration.return_value = summary(admin=role == "admin")
@@ -91,6 +96,8 @@ def mock_client(role: str) -> Generator[AsyncMock]:
         mock.clear_cache = clear_cache
         mock.refresh_lists = refresh_lists
         mock.allow_domain = allow_domain
+        mock.start_update = start_update
+        mock.start_cluster_update = start_cluster_update
         yield mock
 
 

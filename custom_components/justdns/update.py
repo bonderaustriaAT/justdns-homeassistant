@@ -1,4 +1,7 @@
-"""Update entity (admin token): installed vs. offered version, install."""
+"""Update entity (admin token): installed vs. offered version, install.
+
+Single node: local update. Cluster: cluster update on the main node.
+"""
 
 from __future__ import annotations
 
@@ -6,13 +9,12 @@ from typing import Any
 
 from homeassistant.components.update import UpdateEntity, UpdateEntityFeature
 from homeassistant.core import HomeAssistant
-from homeassistant.exceptions import HomeAssistantError
 from homeassistant.helpers.entity_platform import AddConfigEntryEntitiesCallback
 
 from .api import JustDNSError
-from .const import DOMAIN
 from .coordinator import JustDNSConfigEntry, JustDNSCoordinator
 from .entity import JustDNSEntity
+from .services import run_write
 
 PARALLEL_UPDATES = 1
 
@@ -39,13 +41,17 @@ class JustDNSUpdate(JustDNSEntity, UpdateEntity):
     def _update(self) -> dict[str, Any]:
         return self.summary.get("update") or {}
 
+    _attr_supported_features = (
+        UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES
+    )
+
     @property
-    def supported_features(self) -> UpdateEntityFeature:
-        # Install only on a single node; a cluster updates through the cluster
-        # update in JustDNS (all nodes in order), which tokens may not start.
-        if self.summary.get("isPrimary", True) and not self.summary.get("nodes"):
-            return UpdateEntityFeature.INSTALL | UpdateEntityFeature.RELEASE_NOTES
-        return UpdateEntityFeature.RELEASE_NOTES
+    def _cluster(self) -> bool:
+        return bool(self.summary.get("nodes")) or not self.summary.get("isPrimary", True)
+
+    @property
+    def in_progress(self) -> bool:
+        return bool(self._update.get("clusterRunning"))
 
     @property
     def installed_version(self) -> str | None:
@@ -69,12 +75,8 @@ class JustDNSUpdate(JustDNSEntity, UpdateEntity):
         return info.get("releaseNotes")
 
     async def async_install(self, version: str | None, backup: bool, **kwargs: Any) -> None:
-        try:
-            await self.coordinator.client.start_update()
-        except JustDNSError as err:
-            raise HomeAssistantError(
-                translation_domain=DOMAIN,
-                translation_key="request_failed",
-                translation_placeholders={"error": str(err)},
-            ) from err
-        await self.coordinator.async_request_refresh()
+        if self._cluster:
+            # All nodes in order, driven by the main node.
+            await run_write(self.coordinator, lambda c: c.start_cluster_update())
+        else:
+            await run_write(self.coordinator, lambda c: c.start_update())

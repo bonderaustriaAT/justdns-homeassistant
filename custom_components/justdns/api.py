@@ -162,6 +162,10 @@ class JustDNSClient:
         else:
             await self._request("POST", "/api/lists/allow", {"domain": domain})
 
+    async def start_cluster_update(self) -> None:
+        """Update every node in order, main node last (admin, main node only)."""
+        await self._request("POST", "/api/ha/cluster-update", {})
+
     async def start_update(self) -> None:
         """Install the offered update with the default safety backup (admin)."""
         info = await self.update_info()
