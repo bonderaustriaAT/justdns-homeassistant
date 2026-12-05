@@ -1,0 +1,206 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "JustDNS verbinden",
+        "description": "Erstelle in JustDNS unter Konto > API-Tokens einen Token (im Cluster auf der Hauptnode). Betrachter reicht für die Zahlen, Bearbeiter bringt Cache- und Listen-Buttons dazu, Administrator auch Pause, den Schutz-Schalter und Updates.",
+        "data": {
+          "url": "Adresse",
+          "token": "API-Token",
+          "verify_ssl": "TLS-Zertifikat prüfen"
+        },
+        "data_description": {
+          "url": "Adresse des JustDNS-Dashboards, zum Beispiel 192.168.1.10:8080",
+          "token": "Beginnt mit jdns_",
+          "verify_ssl": "Nur bei einem selbst signierten Zertifikat ausschalten"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Neuer API-Token",
+        "description": "Der Token für {url} funktioniert nicht mehr. Erstelle in JustDNS unter Konto > API-Tokens einen neuen.",
+        "data": {
+          "token": "API-Token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "JustDNS ist unter dieser Adresse nicht erreichbar.",
+      "invalid_auth": "Der API-Token ist falsch oder wurde widerrufen.",
+      "forbidden": "Dieser Token darf das Dashboard nicht lesen. Nimm einen Token mit mindestens der Rolle Betrachter.",
+      "rate_limited": "Zu viele falsche Tokens von dieser Adresse. Warte fünf Minuten.",
+      "invalid_url": "Das ist keine gültige Adresse.",
+      "unknown": "Unerwarteter Fehler."
+    },
+    "abort": {
+      "already_configured": "Diese JustDNS-Node ist schon eingerichtet.",
+      "reauth_successful": "Der neue Token funktioniert.",
+      "wrong_node": "Unter dieser Adresse antwortet jetzt eine andere JustDNS-Node."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "JustDNS-Optionen",
+        "data": {
+          "scan_interval": "Abfrageintervall",
+          "pause_minutes": "Pausendauer für den Schalter",
+          "device_sensors": "Sensoren je Gerät",
+          "primary_url": "Adresse der Hauptnode"
+        },
+        "data_description": {
+          "scan_interval": "Wie oft die Zahlen gelesen werden, in Sekunden",
+          "pause_minutes": "Wie lange der Schutz pausiert, wenn du den Schutz-Schalter ausschaltest",
+          "device_sensors": "Legt Anfragen und Geblockt je Gerät an (deaktiviert, die gewünschten einschalten)",
+          "primary_url": "Nur im Cluster: Adresse der Hauptnode, wie Home Assistant sie erreicht. Leer nimmt die Adresse, die JustDNS meldet."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "Das ist keine gültige Adresse."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "queries": {
+        "name": "Anfragen 24 h",
+        "unit_of_measurement": "Anfragen"
+      },
+      "blocked": {
+        "name": "Geblockt 24 h",
+        "unit_of_measurement": "Anfragen"
+      },
+      "blocked_ratio": {
+        "name": "Anteil geblockt"
+      },
+      "cache_ratio": {
+        "name": "Anteil aus dem Cache"
+      },
+      "median_response": {
+        "name": "Antwortzeit Median"
+      },
+      "active_devices": {
+        "name": "Aktive Geräte",
+        "unit_of_measurement": "Geräte"
+      },
+      "top_blocked": {
+        "name": "Meistgeblockte Domain"
+      },
+      "paused_until": {
+        "name": "Pausiert bis"
+      },
+      "problems": {
+        "name": "Aktuelle Probleme"
+      },
+      "device_total": {
+        "name": "{device} Anfragen",
+        "unit_of_measurement": "Anfragen"
+      },
+      "device_blocked": {
+        "name": "{device} geblockt",
+        "unit_of_measurement": "Anfragen"
+      }
+    },
+    "binary_sensor": {
+      "protection": {
+        "name": "Schutz"
+      },
+      "problems": {
+        "name": "Probleme"
+      },
+      "node": {
+        "name": "Node {node}"
+      }
+    },
+    "switch": {
+      "protection": {
+        "name": "Schutz"
+      }
+    },
+    "button": {
+      "pause_5": {
+        "name": "5 Min pausieren"
+      },
+      "pause_15": {
+        "name": "15 Min pausieren"
+      },
+      "pause_60": {
+        "name": "60 Min pausieren"
+      },
+      "resume": {
+        "name": "Schutz fortsetzen"
+      },
+      "refresh_lists": {
+        "name": "Blocklisten aktualisieren"
+      },
+      "clear_cache": {
+        "name": "DNS-Cache leeren"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "JustDNS"
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "JustDNS hat die Änderung abgelehnt: {error}. Die Rolle des Tokens ist vermutlich zu niedrig."
+    },
+    "request_failed": {
+      "message": "JustDNS-Anfrage fehlgeschlagen: {error}"
+    },
+    "entry_not_found": {
+      "message": "Kein geladener JustDNS-Eintrag mit dieser ID."
+    },
+    "entry_ambiguous": {
+      "message": "Es sind mehrere JustDNS-Nodes eingerichtet. Wähle eine mit config_entry_id."
+    },
+    "primary_url_rejected": {
+      "message": "Die Adresse der Hauptnode {url} wurde nicht verwendet: Der Token geht nur über eine gleich sichere oder sicherere Verbindung. Trage die Adresse der Hauptnode in den Optionen dieses Eintrags ein."
+    }
+  },
+  "services": {
+    "pause": {
+      "name": "Schutz pausieren",
+      "description": "Pausiert Blocklisten, Phishing-Schutz und NRD für eine Weile.",
+      "fields": {
+        "minutes": {
+          "name": "Minuten",
+          "description": "Wie lange pausieren (1 bis 1440)"
+        },
+        "config_entry_id": {
+          "name": "JustDNS-Node",
+          "description": "Nur nötig, wenn mehrere Nodes eingerichtet sind"
+        }
+      }
+    },
+    "resume": {
+      "name": "Schutz fortsetzen",
+      "description": "Beendet eine Pause vorzeitig.",
+      "fields": {
+        "config_entry_id": {
+          "name": "JustDNS-Node",
+          "description": "Nur nötig, wenn mehrere Nodes eingerichtet sind"
+        }
+      }
+    },
+    "allow_domain": {
+      "name": "Domain freigeben",
+      "description": "Lässt eine Domain durch, für alle oder für ein Gerät.",
+      "fields": {
+        "domain": {
+          "name": "Domain",
+          "description": "Zum Beispiel example.com"
+        },
+        "device": {
+          "name": "Gerät",
+          "description": "IP-Adresse des Geräts; leer heißt für alle"
+        },
+        "config_entry_id": {
+          "name": "JustDNS-Node",
+          "description": "Nur nötig, wenn mehrere Nodes eingerichtet sind"
+        }
+      }
+    }
+  }
+}

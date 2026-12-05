@@ -1,0 +1,206 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect JustDNS",
+        "description": "Create an API token in JustDNS under Account > API tokens (in a cluster on the main node). Viewer is enough for the figures; Editor adds cache and list buttons; Administrator adds pause, the protection switch and updates.",
+        "data": {
+          "url": "Address",
+          "token": "API token",
+          "verify_ssl": "Verify TLS certificate"
+        },
+        "data_description": {
+          "url": "Address of the JustDNS dashboard, for example 192.168.1.10:8080",
+          "token": "Starts with jdns_",
+          "verify_ssl": "Turn off only for a self-signed certificate"
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "The token for {url} no longer works. Create a new one in JustDNS under Account > API tokens.",
+        "data": {
+          "token": "API token"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Cannot reach JustDNS at this address.",
+      "invalid_auth": "The API token is wrong or was revoked.",
+      "forbidden": "This token may not read the dashboard. Use a token with at least the Viewer role.",
+      "rate_limited": "Too many wrong tokens from this address. Wait five minutes.",
+      "invalid_url": "This is not a valid address.",
+      "unknown": "Unexpected error."
+    },
+    "abort": {
+      "already_configured": "This JustDNS node is already set up.",
+      "reauth_successful": "The new token works.",
+      "wrong_node": "A different JustDNS node now answers at this address."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "JustDNS options",
+        "data": {
+          "scan_interval": "Update interval",
+          "pause_minutes": "Pause length for the switch",
+          "device_sensors": "Sensors per device",
+          "primary_url": "Main node address"
+        },
+        "data_description": {
+          "scan_interval": "How often the figures are read, in seconds",
+          "pause_minutes": "Turning the protection switch off pauses for this many minutes",
+          "device_sensors": "Adds queries and blocked per device (disabled entities, enable the ones you want)",
+          "primary_url": "Only for a cluster: address of the main node as Home Assistant reaches it. Empty uses the address JustDNS reports."
+        }
+      }
+    },
+    "error": {
+      "invalid_url": "This is not a valid address."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "queries": {
+        "name": "Queries 24 h",
+        "unit_of_measurement": "queries"
+      },
+      "blocked": {
+        "name": "Blocked 24 h",
+        "unit_of_measurement": "queries"
+      },
+      "blocked_ratio": {
+        "name": "Blocked share"
+      },
+      "cache_ratio": {
+        "name": "Cache share"
+      },
+      "median_response": {
+        "name": "Median response time"
+      },
+      "active_devices": {
+        "name": "Active devices",
+        "unit_of_measurement": "devices"
+      },
+      "top_blocked": {
+        "name": "Most blocked domain"
+      },
+      "paused_until": {
+        "name": "Paused until"
+      },
+      "problems": {
+        "name": "Current problems"
+      },
+      "device_total": {
+        "name": "{device} queries",
+        "unit_of_measurement": "queries"
+      },
+      "device_blocked": {
+        "name": "{device} blocked",
+        "unit_of_measurement": "queries"
+      }
+    },
+    "binary_sensor": {
+      "protection": {
+        "name": "Protection"
+      },
+      "problems": {
+        "name": "Problems"
+      },
+      "node": {
+        "name": "Node {node}"
+      }
+    },
+    "switch": {
+      "protection": {
+        "name": "Protection"
+      }
+    },
+    "button": {
+      "pause_5": {
+        "name": "Pause 5 min"
+      },
+      "pause_15": {
+        "name": "Pause 15 min"
+      },
+      "pause_60": {
+        "name": "Pause 60 min"
+      },
+      "resume": {
+        "name": "Resume protection"
+      },
+      "refresh_lists": {
+        "name": "Update block lists"
+      },
+      "clear_cache": {
+        "name": "Clear DNS cache"
+      }
+    },
+    "update": {
+      "firmware": {
+        "name": "JustDNS"
+      }
+    }
+  },
+  "exceptions": {
+    "forbidden": {
+      "message": "JustDNS refused the change: {error}. The token role is probably too low."
+    },
+    "request_failed": {
+      "message": "JustDNS request failed: {error}"
+    },
+    "entry_not_found": {
+      "message": "No loaded JustDNS entry with this ID."
+    },
+    "entry_ambiguous": {
+      "message": "Several JustDNS nodes are set up. Pick one with config_entry_id."
+    },
+    "primary_url_rejected": {
+      "message": "The main node address {url} was not used: the token is only sent over the same or a safer connection. Set the main node address in the options of this entry."
+    }
+  },
+  "services": {
+    "pause": {
+      "name": "Pause protection",
+      "description": "Pauses block lists, phishing protection and NRD for a while.",
+      "fields": {
+        "minutes": {
+          "name": "Minutes",
+          "description": "How long to pause (1 to 1440)"
+        },
+        "config_entry_id": {
+          "name": "JustDNS node",
+          "description": "Needed only when several nodes are set up"
+        }
+      }
+    },
+    "resume": {
+      "name": "Resume protection",
+      "description": "Ends a pause early.",
+      "fields": {
+        "config_entry_id": {
+          "name": "JustDNS node",
+          "description": "Needed only when several nodes are set up"
+        }
+      }
+    },
+    "allow_domain": {
+      "name": "Allow domain",
+      "description": "Lets a domain through, for everyone or for one device.",
+      "fields": {
+        "domain": {
+          "name": "Domain",
+          "description": "For example example.com"
+        },
+        "device": {
+          "name": "Device",
+          "description": "IP address of the device; empty means everyone"
+        },
+        "config_entry_id": {
+          "name": "JustDNS node",
+          "description": "Needed only when several nodes are set up"
+        }
+      }
+    }
+  }
+}

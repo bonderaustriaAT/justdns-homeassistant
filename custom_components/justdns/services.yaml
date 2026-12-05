@@ -1,0 +1,36 @@
+pause:
+  fields:
+    minutes:
+      required: true
+      default: 15
+      selector:
+        number:
+          min: 1
+          max: 1440
+          unit_of_measurement: min
+          mode: box
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: justdns
+resume:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: justdns
+allow_domain:
+  fields:
+    domain:
+      required: true
+      example: example.com
+      selector:
+        text:
+    device:
+      example: 192.168.1.20
+      selector:
+        text:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: justdns

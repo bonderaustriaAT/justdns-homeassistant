@@ -1,0 +1,12 @@
+{
+  "domain": "justdns",
+  "name": "JustDNS",
+  "codeowners": ["@bonderaustriaAT"],
+  "config_flow": true,
+  "documentation": "https://github.com/bonderaustriaAT/justdns-homeassistant",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/bonderaustriaAT/justdns-homeassistant/issues",
+  "requirements": [],
+  "version": "0.1.0"
+}

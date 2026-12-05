@@ -1,0 +1,36 @@
+{
+  "entity": {
+    "sensor": {
+      "queries": { "default": "mdi:dns" },
+      "blocked": { "default": "mdi:shield-off-outline" },
+      "blocked_ratio": { "default": "mdi:percent" },
+      "cache_ratio": { "default": "mdi:cached" },
+      "median_response": { "default": "mdi:timer-outline" },
+      "active_devices": { "default": "mdi:devices" },
+      "top_blocked": { "default": "mdi:web-cancel" },
+      "paused_until": { "default": "mdi:pause-circle-outline" },
+      "problems": { "default": "mdi:alert-circle-outline" },
+      "device_total": { "default": "mdi:dns" },
+      "device_blocked": { "default": "mdi:shield-off-outline" }
+    },
+    "binary_sensor": {
+      "protection": { "default": "mdi:shield-off", "state": { "on": "mdi:shield-check" } }
+    },
+    "switch": {
+      "protection": { "default": "mdi:shield-off", "state": { "on": "mdi:shield-check" } }
+    },
+    "button": {
+      "pause_5": { "default": "mdi:pause" },
+      "pause_15": { "default": "mdi:pause" },
+      "pause_60": { "default": "mdi:pause" },
+      "resume": { "default": "mdi:play" },
+      "refresh_lists": { "default": "mdi:playlist-check" },
+      "clear_cache": { "default": "mdi:broom" }
+    }
+  },
+  "services": {
+    "pause": { "service": "mdi:pause" },
+    "resume": { "service": "mdi:play" },
+    "allow_domain": { "service": "mdi:check-decagram-outline" }
+  }
+}
