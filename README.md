@@ -24,12 +24,12 @@ was revoked." Update JustDNS first: in JustDNS open **System & diagnostics**, ca
 
 ## Installation
 
-### With HACS (recommended)
+### With HACS / Marketplace (recommended)
 
-1. In Home Assistant open **HACS**, the three dots top right, **Custom repositories**.
+1. In Home Assistant open **HACS** (newer versions: **Marketplace**), the three dots top right, **Custom repositories**.
 2. Repository `https://github.com/bonderaustriaAT/justdns-homeassistant`, type
    **Integration**, **Add**.
-3. Search for **JustDNS** in HACS, **Download**, then restart Home Assistant.
+3. Search for **JustDNS** in HACS or Marketplace, **Download**, then restart Home Assistant.
 
 ### Manually
 

@@ -25,13 +25,13 @@ auf **Beta** stellen, auf jeder Node.
 
 ## Installation
 
-### Mit HACS (empfohlen)
+### Mit HACS / Marketplace (empfohlen)
 
-1. In Home Assistant **HACS** öffnen, oben rechts die drei Punkte, **Benutzerdefinierte
+1. In Home Assistant **HACS** (neuere Versionen: **Marketplace**) öffnen, oben rechts die drei Punkte, **Benutzerdefinierte
    Repositories**.
 2. Repository `https://github.com/bonderaustriaAT/justdns-homeassistant`, Typ
    **Integration**, **Hinzufügen**.
-3. In HACS nach **JustDNS** suchen, **Herunterladen**, danach Home Assistant neu starten.
+3. In HACS oder Marketplace nach **JustDNS** suchen, **Herunterladen**, danach Home Assistant neu starten.
 
 ### Von Hand
 
