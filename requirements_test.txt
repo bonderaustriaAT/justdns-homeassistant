@@ -1,1 +1,3 @@
 pytest-homeassistant-custom-component==0.13.375
+# Pin to what the installed Home Assistant needs: newer releases drop recover_adapter.
+habluetooth==7.1.2
