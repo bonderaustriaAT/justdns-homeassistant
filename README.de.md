@@ -56,6 +56,10 @@ Hauptnode erstellen; nach dem nächsten Abgleich gilt er auf allen Nodes.
    | Administrator | dazu den Schalter *Schutz*, die Pause-Buttons, die Dienste `pause` und `resume`, die Update-Entität und je anderer Cluster-Node einen Binärsensor |
 
    Nimm die niedrigste Rolle, die reicht. Ein Token darf nie mehr als dein eigenes Konto.
+
+   Wird die Rolle des Tokens in JustDNS später geändert, merkt Home Assistant das von
+   selbst: die Rolle wird alle fünf Minuten neu gelesen, danach kommen die passenden
+   Entitäten dazu oder fallen weg. Neu laden oder neu einrichten ist nicht nötig.
 3. Mit deinem Passwort bestätigen (und dem Zwei-Faktor-Code, falls aktiv).
 4. **Token erstellen** klicken und den Token sofort kopieren. Er beginnt mit `jdns_` und
    wird nur einmal angezeigt.

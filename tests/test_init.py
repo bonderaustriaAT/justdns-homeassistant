@@ -2,14 +2,19 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
+
+from freezegun.api import FrozenDateTimeFactory
 import pytest
 
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers import entity_registry as er
 
+from pytest_homeassistant_custom_component.common import async_fire_time_changed
+
 from custom_components.justdns.api import JustDNSAuthError
-from custom_components.justdns.const import DOMAIN
+from custom_components.justdns.const import DOMAIN, ROLE_INTERVAL
 
 from .conftest import summary
 
@@ -48,6 +53,38 @@ async def test_editor_gets_cache_and_lists(hass: HomeAssistant, mock_client, ent
     await setup(hass, entry)
     assert hass.states.get("button.dns1_clear_dns_cache") is not None
     assert hass.states.get("button.dns1_pause_5_min") is None
+
+
+@pytest.mark.parametrize("role", ["viewer"])
+async def test_upgraded_token_brings_controls(
+    hass: HomeAssistant, mock_client, entry, freezer: FrozenDateTimeFactory
+) -> None:
+    await setup(hass, entry)
+    assert hass.states.get("button.dns1_clear_dns_cache") is None
+
+    mock_client.account.return_value = {"username": "admin", "role": "admin"}
+    mock_client.integration.return_value = summary(admin=True)
+    freezer.tick(ROLE_INTERVAL + timedelta(seconds=30))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    await hass.async_block_till_done()
+
+    assert hass.states.get("button.dns1_clear_dns_cache") is not None
+    assert hass.states.get("switch.dns1_protection") is not None
+
+
+@pytest.mark.parametrize("role", ["admin"])
+async def test_unchanged_role_does_not_reload(
+    hass: HomeAssistant, mock_client, entry, freezer: FrozenDateTimeFactory
+) -> None:
+    await setup(hass, entry)
+    before = mock_client.account.await_count
+    freezer.tick(ROLE_INTERVAL + timedelta(seconds=30))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done()
+    assert mock_client.account.await_count > before
+    assert entry.state is ConfigEntryState.LOADED
+    assert hass.states.get("button.dns1_clear_dns_cache") is not None
 
 
 async def test_switch_pauses_and_resumes(hass: HomeAssistant, mock_client, entry) -> None:

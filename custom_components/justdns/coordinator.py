@@ -27,6 +27,7 @@ from .const import (
     DEVICE_SHARE_INTERVAL,
     DOMAIN,
     MIN_SCAN_INTERVAL,
+    ROLE_INTERVAL,
     ROLE_RANK,
 )
 
@@ -79,6 +80,7 @@ class JustDNSCoordinator(DataUpdateCoordinator[JustDNSData]):
         self.role = role
         self._devices: dict[str, dict[str, Any]] = {}
         self._devices_at = None
+        self._role_at = dt_util.utcnow()
 
     def can(self, role: str) -> bool:
         """Whether the token's role reaches `role`."""
@@ -100,8 +102,23 @@ class JustDNSCoordinator(DataUpdateCoordinator[JustDNSData]):
             raise JustDNSPrimaryError(str(primary or ""))
         return self.client.for_url(origin)
 
+    async def _refresh_role(self) -> None:
+        """Re-read the token role; a change reloads the entry."""
+        now = dt_util.utcnow()
+        if now - self._role_at < ROLE_INTERVAL:
+            return
+        self._role_at = now
+        account = await self.client.account()
+        role = str(account.get("role", "viewer"))
+        if role == self.role:
+            return
+        _LOGGER.debug("Role of the token changed: %s -> %s", self.role, role)
+        self.role = role
+        self.hass.config_entries.async_schedule_reload(self.config_entry.entry_id)
+
     async def _async_update_data(self) -> JustDNSData:
         try:
+            await self._refresh_role()
             summary = await self.client.integration()
             if self.device_sensors:
                 now = dt_util.utcnow()

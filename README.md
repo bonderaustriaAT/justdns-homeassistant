@@ -55,6 +55,10 @@ the main node; it works on every node after the next sync.
 
    Pick the lowest role that covers what you want. A token can never do more than
    your own account.
+
+   If the token role is changed in JustDNS later, Home Assistant notices by itself: the
+   role is re-read every five minutes, and the matching entities then appear or go away.
+   No reload and no new setup needed.
 3. Confirm with your password (and your two-factor code, if you use one).
 4. Click **Create token** and copy the token right away. It starts with `jdns_` and is
    shown only once.
