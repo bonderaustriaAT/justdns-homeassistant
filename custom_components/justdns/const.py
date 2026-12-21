@@ -20,6 +20,9 @@ MAX_PAUSE_MINUTES = 24 * 60
 # Device share is a heavier read: refreshed at most this often.
 DEVICE_SHARE_INTERVAL = timedelta(minutes=5)
 
+# Token role is re-read at most this often: a change reloads the entry.
+ROLE_INTERVAL = timedelta(minutes=5)
+
 ROLE_RANK = {"portal": 0, "viewer": 1, "editor": 2, "admin": 3}
 
 ATTR_DOMAIN = "domain"
